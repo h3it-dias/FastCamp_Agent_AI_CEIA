@@ -76,9 +76,11 @@ Usuário (Streamlit ou WhatsApp)
 ### 1. Clone o repositório
 
 ```bash
-git clone https://github.com/seu-usuario/tivs.git
-cd tivs
+git clone https://github.com/h3it-dias/FastCamp_Agent_AI_CEIA.git
+cd FastCamp_Agent_AI_CEIA/projeto_final
 ```
+
+Todos os comandos a partir daqui rodam dentro da pasta `projeto_final/`.
 
 ### 2. Crie e ative um ambiente virtual
 
@@ -114,7 +116,7 @@ requests
 
 ### 4. Configure as variáveis de ambiente
 
-Crie um arquivo `.env` na raiz do projeto:
+Copie o template com `cp .env.example .env` e preencha as chaves:
 
 ```env
 # Mistral AI
@@ -127,7 +129,7 @@ QDRANT_API_KEY=sua_chave_aqui
 
 ### 5. Indexe a base de conhecimento médica
 
-Coloque seu arquivo de texto médico como `train.txt` na raiz do projeto e execute:
+A base médica já vem no repositório como `train.txt`. Para indexá-la (ou uma base própria com o mesmo nome), execute:
 
 ```bash
 python embedding.py
@@ -197,9 +199,8 @@ curl -X POST http://localhost:8000/triage/symptoms \
 ## Estrutura do Projeto
 
 ```
-tivs/
+projeto_final/
 ├── Agents/
-│   ├── __init__.py
 │   ├── agent_orquestrador.py     # Agente raiz — coordena os demais
 │   ├── agent_visao_computacional.py  # Analisa imagens médicas (Pixtral)
 │   ├── agent_busca.py            # Busca semântica no Qdrant
@@ -207,9 +208,10 @@ tivs/
 ├── api.py                        # API FastAPI — endpoints de triagem
 ├── embedding.py                  # Geração de embeddings e indexação Qdrant
 ├── interface.py                  # Interface Streamlit
-├── train.txt                     # Base de conhecimento médica (não versionada)
-├── .env                          # Variáveis de ambiente (não versionado)
+├── docker-compose.yml            # WAHA + n8n para a integração com WhatsApp
+├── train.txt                     # Base de conhecimento médica
 ├── .env.example                  # Template do .env
+├── .env                          # Variáveis de ambiente (não versionado)
 ├── requirements.txt
 └── README.md
 ```
